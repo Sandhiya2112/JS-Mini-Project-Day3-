@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Mini Project (Day3)</title>
+    <link rel="Sytlesheet" href="Style.css">
+    <style>
+        /*1*/
+.box {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            background: #007bff;
+            color: white;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+/*2*/
+.box {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            background: #28a745;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1f7e34;
+        }
+/*3*/
+.game-box {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            width: 350px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        input {
+            padding: 10px;
+            width: 80%;
+            border-radius: 5px;
+            border: 1px solid #888;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #007bff;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        #message {
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+/*4*/
+
+
+    </style>
+</head>
+<body>
+<h1>Mini Project 1 :  Simple Login System</h1>
+  <div class="box">
+        <h2>Prompt Login</h2>
+        <button onclick="loginCheck()">Start Login</button>
+    </div>
+
+    <script>
+        function loginCheck() {
+            // stored username & password
+            const storedUsername = "admin";
+            const storedPassword = "12345";
+
+            // take input from user
+            let username = prompt("Enter username:");
+            let password = prompt("Enter password:");
+
+            // check condition
+            if (username === storedUsername && password === storedPassword) {
+                document.write("Login successful!");
+            } else {
+                document.write("Invalid credentials!");
+            }
+        }
+    </script><hr>
+ 
+<h1>Mini Project 2: Traffic Light System </h1>
+
+ <div class="box">
+        <h2>Traffic Light Checker</h2>
+        <button onclick="checkTrafficLight()">Enter Color</button>
+    </div>
+
+    <script>
+        function checkTrafficLight() {
+            // Get user input
+            let color = prompt("Enter a traffic light color (red, yellow, green):");
+
+            // Convert input to lowercase
+            color = color.toLowerCase();
+
+            // Conditions
+            if (color === "red") {
+                document.write("Stop!");
+            } 
+            else if (color === "yellow") {
+                document.write("Slow down!");
+            } 
+            else if (color === "green") {
+                document.write("Go!");
+            } 
+            else {
+                document.write("Invalid color!");
+            }
+        }
+    </script><hr>
+
+<h1>Mini Project 3 : Number Guessing Game</h1>
+
+  <div class="game-box">
+        <h2>Number Guessing Game</h2>
+        <p>Guess a number between 1 and 100</p>
+
+        <input type="number" id="userGuess" placeholder="Enter your guess">
+
+        <br>
+        <button onclick="checkGuess()">Submit Guess</button>
+
+        <p id="message"></p>
+
+        <button style="margin-top:10px; background:#28a745;" onclick="resetGame()">Restart Game</button>
+    </div>
+
+    <script>
+        // Generate random number between 1 and 100
+        let randomNumber = Math.floor(Math.random() * 100) + 1;
+
+        function checkGuess() {
+            let guess = Number(document.getElementById("userGuess").value);
+            let msg = document.getElementById("message");
+
+            if (guess < 1 || guess > 100) {
+                msg.innerHTML = "Please enter a number between 1 and 100!";
+                msg.style.color = "red";
+            } 
+            else if (guess < randomNumber) {
+                msg.innerHTML = "Too low! Try again.";
+                msg.style.color = "orange";
+            } 
+            else if (guess > randomNumber) {
+                msg.innerHTML = "Too high! Try again.";
+                msg.style.color = "orange";
+            } 
+            else { 
+                msg.innerHTML = "Correct! 🎉 You guessed the number!";
+                msg.style.color = "green";
+            }
+        }
+
+        function resetGame() {
+            randomNumber = Math.floor(Math.random() * 100) + 1;
+            document.getElementById("message").innerHTML = "";
+            document.getElementById("userGuess").value = "";
+        }
+    </script><hr>
+
+<h1>Mini Project 4 : Age Eligibility Checker </h1>
+
+<div class="box">
+        <h2>Age Eligibility Checker</h2>
+        <button onclick="checkEligibility()">Enter Age</button>
+    </div>
+
+    <script>
+        function checkEligibility() {
+            let age = parseInt(prompt("Enter your age:"));
+
+            if (isNaN(age)) {
+                document.write("Invalid input! Please enter a valid number.");
+                return;
+            }
+
+            if (age < 18) {
+                document.write("You are not eligible for these activities.");
+            } 
+            else {
+                if (age >= 18) {
+                    document.write("Eligible to vote.");
+                }
+                if (age >= 21) {
+                    document.write("Can drink alcohol.");
+                }
+                if (age >= 25) {
+                    document.write("Can rent a car.");
+                }
+            }
+        }
+    </script><hr>
+
+
+<h1>Mini Project 5: Grading System with Remarks</h1>
+
+<div class="box">
+        <h2>Grade Calculator</h2>
+        <button onclick="calculateGrade()">Enter Marks</button>
+    </div>
+
+    <script>
+        function calculateGrade() {
+            let marks = parseInt(prompt("Enter your marks (0-100):"));
+
+            if (isNaN(marks) || marks < 0 || marks > 100) {
+                console.log("Invalid marks! Please enter a number between 0 and 100.");
+                return;
+            }
+
+            let grade = "";
+            let remark = "";
+
+            if (marks >= 90) {
+                grade = "A+";
+                remark = "Excellent";
+            } else if (marks >= 80) {
+                grade = "A";
+                remark = "Good";
+            } else if (marks >= 70) {
+                grade = "B";
+                remark = "Average";
+            } else if (marks >= 60) {
+                grade = "C";
+                remark = "Poor";
+            } else {
+                grade = "F";
+                remark = "Fail";
+            }
+
+            document.write("Marks: " + marks);
+            document.write("Grade: " + grade);
+            document.write("Remark: " + remark);
+        }
+    </script><hr>
+
+<h1>Mini Project 6: Rock-Paper-Scissors Game (1 Player vs Computer)</h1>
+
+<div class="box">
+        <h2>Rock Paper Scissors</h2>
+        <button onclick="playGame()">Play Game</button>
+    </div>
+
+    <script>
+        function playGame() {
+            let playerChoice = prompt("Choose: rock, paper, or scissors").toLowerCase();
+
+            if (playerChoice !== "rock" && playerChoice !== "paper" && playerChoice !== "scissors") {
+                document.write("Invalid choice! Please enter rock, paper, or scissors.");
+                return;
+            }
+
+            // Computer randomly chooses
+            let choices = ["rock", "paper", "scissors"];
+            let computerChoice = choices[Math.floor(Math.random() * 3)];
+
+            document.write("Player chooses: " + playerChoice);
+            document.write("Computer chooses: " + computerChoice);
+
+            // Game logic
+            if (playerChoice === computerChoice) {
+                document.write("It's a tie!");
+            } 
+            else if (
+                (playerChoice === "rock" && computerChoice === "scissors") ||
+                (playerChoice === "paper" && computerChoice === "rock") ||
+                (playerChoice === "scissors" && computerChoice === "paper")
+            ) {
+                document.write("You win! 🎉");
+            } 
+            else {
+                document.write("Computer wins! 🤖");
+            }
+        }
+    </script>
+
+
+</body>
+</html>
